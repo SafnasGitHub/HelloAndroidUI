@@ -14,19 +14,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.helloandroidui_.ui.theme.HelloAndroidUITheme
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
         setContent {
             HelloAndroidUITheme {
                 val navController = rememberNavController()
@@ -55,9 +55,7 @@ fun MainScreen(navController: androidx.navigation.NavController) {
         Image(
             painter = painterResource(id = R.drawable.android_logo),
             contentDescription = "Android Logo",
-            modifier = Modifier
-                .size(120.dp)
-                .padding(bottom = 16.dp)
+            modifier = Modifier.size(120.dp).padding(bottom = 16.dp)
         )
 
         // Welcome Text
@@ -68,7 +66,7 @@ fun MainScreen(navController: androidx.navigation.NavController) {
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
-        // TextField for user input
+        // TextField
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
@@ -78,7 +76,7 @@ fun MainScreen(navController: androidx.navigation.NavController) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Personalized Toast Button
+        // Personalized Toast
         Button(onClick = {
             Toast.makeText(
                 context,
@@ -91,7 +89,7 @@ fun MainScreen(navController: androidx.navigation.NavController) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Navigate to second screen
+        // Navigate Button
         Button(onClick = { navController.navigate("second") }) {
             Text("Next Screen")
         }
@@ -100,25 +98,33 @@ fun MainScreen(navController: androidx.navigation.NavController) {
 
 @Composable
 fun SecondScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = "Second Screen",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
+    val features = listOf(
+        "Feature 1: Android Logo",
+        "Feature 2: TextField Input",
+        "Feature 3: Personalized Toast",
+        "Feature 4: Navigation",
+        "Feature 5: Splash Screen",
+        "Feature 6: CardView/RecyclerView"
+    )
 
-@Preview(showBackground = true)
-@Composable
-fun MainScreenPreview() {
-    HelloAndroidUITheme {
-        // We cannot preview navigation in preview
-        Column {
-            Text("Preview: Enter your name and press button")
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        items(features) { feature ->
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
+                elevation = CardDefaults.cardElevation(8.dp)
+            ) {
+                Text(
+                    text = feature,
+                    modifier = Modifier.padding(16.dp),
+                    fontSize = 18.sp
+                )
+            }
         }
     }
 }
